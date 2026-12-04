@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Неоновий Полігон 3D — FPS Шутер</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+        {
+          "imports": {
+            "three": "https://unpkg.com/three@0.169.0/build/three.module.js"
+          }
+        }
+    </script>
+</head>
+<body>
+
+<div id="game-container">
+    <div id="hud">
+        <div class="hud-box">
+            <div class="hud-label">Рахунок / Хвиля</div>
+            <div class="hud-value"><span id="score-val">0</span> <span class="wave-tag">ХВИЛЯ <span id="wave-val">1</span></span></div>
+        </div>
+
+        <div class="hud-box">
+            <div class="hud-label">Здоров'я</div>
+            <div class="bar-wrap"><div id="hp-bar"></div></div>
+        </div>
+
+        <div class="hud-box" style="text-align: right;">
+            <div class="hud-label">Знищено</div>
+            <div class="hud-value kills-val" id="kills-val">0</div>
+        </div>
+    </div>
+
+    <div id="boss-hud" class="hidden">
+        <div id="boss-name">БОС ПОЛІГОНУ</div>
+        <div id="boss-bar-wrap">
+            <div id="boss-hp-bar"></div>
+        </div>
+    </div>
+
+    <div id="active-buffs"></div>
+    <div id="crosshair" class="hidden">+</div>
+
+    <div id="start-screen" class="overlay">
+        <h1>Неоновий Полігон 3D</h1>
+        <p class="subtitle">3D-шутер від першої особи на Three.js. Збирай бусти, ухиляйся від атак та перемагай 3D-босів кожні 3 хвилі.</p>
+        <div class="controls-grid">
+            <div><span class="key">WASD</span> / <span class="key">Стрілки</span> — Рух</div>
+            <div><span class="key">Миша</span> — Огляд 360°</div>
+            <div><span class="key">ЛКМ</span> — Постріл</div>
+            <div><span class="key">Пробіл</span> — Стрибок</div>
+        </div>
+        <button id="start-btn" class="main-btn">Почати Забіг</button>
+    </div>
+
+    <div id="game-over-screen" class="overlay hidden">
+        <h1 class="danger-title">Сигнал Втрачено</h1>
+        <p class="subtitle">
+            Фінальний рахунок: <strong id="final-score" style="color: #00f0ff; font-size: 22px;">0</strong><br>
+            Знищено цілей: <strong id="final-kills" style="color: #facc15;">0</strong>
+        </p>
+        <button id="restart-btn" class="main-btn">Грати Знову</button>
+    </div>
+</div>
+
+<script type="module" src="game.js"></script>
+</body>
+</html>
